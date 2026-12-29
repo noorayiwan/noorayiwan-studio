@@ -329,6 +329,8 @@ button { cursor: pointer; }
   padding: 2px 7px;
   border-radius: 4px;
 }
+.work-cover.cover-img { background-size: cover !important; background-position: center !important; }
+.work-cover.cover-img .play { background: rgba(0,0,0,.35); backdrop-filter: blur(2px); }
 .work-info { display: flex; flex-direction: column; justify-content: center; }
 .work-name { font-family: var(--serif); font-size: 18px; margin: 0 0 5px; }
 .work-meta { font-size: 12px; color: var(--muted); margin: 0; }
@@ -493,6 +495,10 @@ button { cursor: pointer; }
 }
 .modal .placeholder small { font-size: 11px; opacity: .8; margin-top: 8px; }
 .modal p { font-size: 12px; color: var(--muted); margin: 6px 0; }
+.modal.video-modal { max-width: 780px; }
+.video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #000; margin: 14px 0; }
+.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
 
 @media (max-width: 980px) {
   .hero { min-height: auto; padding-bottom: 40px; }
@@ -533,7 +539,7 @@ const CATEGORIES = [
     slug: "brand", name: "企业文旅宣传", en: "Brand & Place",
     desc: "城市、景区、民宿与企业的形象表达：从镜头节奏到调色包装，让地方气质和品牌质感都被看见。",
     works: [
-      { title: "文旅宣传 01", duration: "01:20", tag: "文旅", note: "城市 / 景区氛围短片，风光与人文叙事", cover: "linear-gradient(135deg,#8fa58b,#c7d3b6)" },
+      { title: "北京中轴线 · 宣传短片", duration: "02:53", tag: "文旅", note: "穿越夏日中轴线，城市形象与人文叙事", cover: "linear-gradient(135deg,#8fa58b,#c7d3b6)", coverImg: "https://i1.hdslb.com/bfs/archive/5b8940b58dc936872b90fc1f205eced12b4f4363.jpg", video: { type: "bilibili", bvid: "BV1eN4y1s7DF", aid: "880294389", cid: "1382756603", url: "https://www.bilibili.com/video/BV1eN4y1s7DF/" } },
       { title: "企业宣传", duration: "02:05", tag: "企业", note: "品牌形象与业务展示，节奏稳健", cover: "linear-gradient(135deg,#4f5d6b,#9aa9b6)" },
       { title: "校园宣传 01", duration: "01:40", tag: "校园", note: "校园环境、教学氛围与青春群像", cover: "linear-gradient(135deg,#b79a72,#e3d0ad)" }
     ],
@@ -712,7 +718,7 @@ function workPageHTML(slug) {
         <h2 class="section-label">作品展示</h2>
         <div class="work-list">
           ${c.works.map((w, i) => `<div class="work-card" onclick="openWork('${c.slug}',${i})">
-            <div class="work-cover" style="background:${w.cover}">
+            <div class="work-cover ${w.coverImg ? "cover-img" : ""}" style="background:${w.coverImg ? `url('${w.coverImg}') center/cover no-repeat` : w.cover}">
               <span class="tag">${w.tag}</span><span class="play">▶</span>
             </div>
             <div class="work-info">
@@ -845,17 +851,37 @@ function contactHTML(prefill) {
   ${footerHTML()}`;
 }
 
+function videoHTML(w) {
+  const v = w.video;
+  const bg = w.coverImg ? `url('${w.coverImg}') center/cover no-repeat` : w.cover;
+  if (!v) return `<div class="placeholder" style="background:${bg}">
+      <span style="font-family:var(--serif);font-size:20px">作品视频位</span>
+      <small>第一版占位 · 后续替换为真实视频或封面图</small>
+    </div>`;
+  if (v.type === "bilibili") {
+    const src = `https://player.bilibili.com/player.html?aid=${v.aid}&bvid=${v.bvid}&cid=${v.cid}&page=1&high_quality=1&danmaku=0`;
+    return `<div class="video-frame"><iframe src="${src}" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; fullscreen" title="${w.title}"></iframe></div>`;
+  }
+  if (v.type === "mp4" && v.url) {
+    return `<div class="video-frame"><video src="${v.url}" controls playsinline style="width:100%;height:100%;object-fit:contain;background:#000"></video></div>`;
+  }
+  return `<div class="placeholder" style="background:${bg}">
+      <span style="font-family:var(--serif);font-size:20px">${w.title}</span>
+      <small>点击下方可前往原平台观看</small>
+    </div>`;
+}
 function openWork(slug, idx) {
-  const c = CAT_BY_SLUG[slug], w = c.works[idx];
+  const c = CAT_BY_SLUG[slug], w = c.works[idx], v = w.video;
   document.getElementById("modal-body").innerHTML = `
     <h3>${w.title}</h3>
     <p>${c.name} · 时长 ${w.duration} · ${w.note}</p>
-    <div class="placeholder" style="background:${w.cover}">
-      <span style="font-family:var(--serif);font-size:20px">作品视频位</span>
-      <small>第一版占位 · 后续替换为真实视频或封面图</small>
-    </div>
-    <p>替换方式：在 index.html 中 CATEGORIES 对应作品的 cover 改为封面图路径，并加上 video 字段填入视频链接即可。</p>
-    <a class="btn-ghost" href="#/contact?cat=${c.slug}" onclick="closeModal()">询这一类报价 ↗</a>`;
+    ${videoHTML(w)}
+    ${v ? `<div class="video-links">
+      ${v.url ? `<a class="btn-ghost" href="${v.url}" target="_blank" rel="noopener">在原平台观看 ↗</a>` : ""}
+      <a class="btn-ghost" href="#/contact?cat=${c.slug}" onclick="closeModal()">询这一类报价 ↗</a>
+    </div>` : `<p>替换方式：在 index.html 中 CATEGORIES 对应作品的 cover 改为封面图路径，并加上 video 字段填入视频链接即可。</p>
+    <a class="btn-ghost" href="#/contact?cat=${c.slug}" onclick="closeModal()">询这一类报价 ↗</a>`}`;
+  document.querySelector("#modal-mask .modal").className = "modal" + (v ? " video-modal" : "");
   document.getElementById("modal-mask").classList.add("show");
 }
 function closeModal() { document.getElementById("modal-mask").classList.remove("show"); }
