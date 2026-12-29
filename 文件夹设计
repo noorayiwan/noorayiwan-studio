@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noora Studio · 独立视频剪辑师</title>
+<meta name="description" content="Noora Studio 独立视频剪辑师作品集与报价：文旅宣传、企业宣传、新春祝福、过年故事篇、Vlog、口播、创意热点视频。">
+<style>
+:root {
+  --bg: #f4f2ec;
+  --bg-soft: #ece9e1;
+  --ink: #201f1c;
+  --muted: #7b776e;
+  --line: #dedad0;
+  --white: #ffffff;
+  --green: #9fb08f;
+  --green-dark: #8fa17f;
+  --yellow: #e6d27c;
+  --yellow-dark: #d9c266;
+  --blue: #9eb8d5;
+  --blue-dark: #8aa6c8;
+  --black: #262623;
+  --serif: "Songti SC", "Noto Serif CJK SC", "STSong", Georgia, "Times New Roman", serif;
+  --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, sans-serif;
+  --radius: 12px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font-family: inherit; font-size: inherit; }
+button { cursor: pointer; }
+.serif { font-family: var(--serif); }
+.italic { font-style: italic; }
+.muted { color: var(--muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* Top bar */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 46px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+  position: relative;
+  z-index: 20;
+}
+.brand {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.brand .dot { color: var(--green-dark); }
+.topbar-center {
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+.topbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 13px;
+}
+.topbar-nav a { color: var(--muted); transition: color .2s; }
+.topbar-nav a:hover, .topbar-nav a.active { color: var(--ink); }
+.pill {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 5px 14px;
+  background: var(--bg-soft);
+  color: var(--ink) !important;
+  transition: background .2s, border-color .2s;
+}
+.pill:hover { background: var(--white); border-color: var(--muted); }
+
+/* Hero (folder style) */
+.hero {
+  position: relative;
+  min-height: calc(100vh - 62px);
+  min-height: 720px;
+  overflow: hidden;
+}
+.hero-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 560px;
+  height: 560px;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(123, 119, 110, 0.13);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.hero-ring::before {
+  content: "";
+  position: absolute;
+  inset: 58px;
+  border: 1px solid rgba(123, 119, 110, 0.09);
+  border-radius: 50%;
+}
+.hero-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  width: 460px;
+  max-width: 80%;
+  z-index: 5;
+}
+.hero-eyebrow {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0 0 22px;
+  letter-spacing: 0.04em;
+}
+.hero-eyebrow .bullet { color: var(--green-dark); margin-right: 6px; }
+.hero-title {
+  font-family: var(--serif);
+  font-size: 54px;
+  font-weight: 400;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.hero-title .italic { font-weight: 400; }
+.hero-sub {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 26px 0 0;
+  line-height: 1.9;
+}
+.hero-cats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 24px;
+}
+.cat-chip {
+  font-size: 11px;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px 11px;
+  background: rgba(255,255,255,0.55);
+  transition: all .2s;
+}
+.cat-chip:hover { color: var(--ink); border-color: var(--muted); background: var(--white); }
+
+/* Folder cards */
+.folder {
+  position: absolute;
+  width: 206px;
+  height: 132px;
+  cursor: pointer;
+  z-index: 6;
+  transition: transform .35s cubic-bezier(.22,.8,.3,1);
+}
+.folder:hover { transform: translateY(-10px) rotate(0deg) !important; }
+.folder .paper {
+  position: absolute;
+  background: var(--white);
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(32,31,28,.08);
+  z-index: 1;
+}
+.folder .paper.p1 {
+  width: 74%; height: 76%; top: -30px; left: 9%;
+  transform: rotate(-7deg);
+}
+.folder .paper.p2 {
+  width: 68%; height: 70%; top: -22px; left: 19%;
+  transform: rotate(4deg);
+  display: flex; align-items: flex-start; justify-content: flex-end;
+  padding: 9px 10px;
+}
+.folder .paper-mark {
+  font-family: var(--serif);
+  font-size: 10px;
+  color: #a9a59c;
+  letter-spacing: .04em;
+}
+.folder .tab {
+  position: absolute;
+  top: -13px; left: 0;
+  width: 86px; height: 26px;
+  border-radius: 6px 8px 0 0;
+  z-index: 2;
+}
+.folder .body {
+  position: relative;
+  width: 100%; height: 100%;
+  border-radius: 8px 12px 12px 12px;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 16px 18px;
+  box-shadow: 0 16px 32px rgba(32,31,28,.11), 0 2px 4px rgba(32,31,28,.05), inset 0 1px 0 rgba(255,255,255,.28);
+}
+.folder .f-label {
+  font-family: var(--serif);
+  font-size: 20px;
+  line-height: 1.2;
+  color: #2b2a27;
+}
+.folder .f-cn {
+  display: block;
+  font-family: var(--sans);
+  font-size: 11px;
+  color: rgba(43,42,39,.68);
+  margin-top: 3px;
+}
+.folder .f-arrow { font-size: 13px; color: rgba(43,42,39,.55); }
+.f-green .body, .f-green .tab { background: linear-gradient(145deg, #b4c3a6, #93a684); }
+.f-yellow .body, .f-yellow .tab { background: linear-gradient(145deg, #f0df90, #dec768); }
+.f-blue .body, .f-blue .tab { background: linear-gradient(145deg, #b5cbe3, #92aecf); }
+.f-black .body, .f-black .tab { background: linear-gradient(145deg, #343430, #22221f); }
+.f-black .f-label { color: #f4f2ec; }
+.f-black .f-cn { color: rgba(244,242,236,.6); }
+.f-black .f-arrow { color: rgba(244,242,236,.55); }
+.f-green { left: 13%; top: 16%; transform: rotate(-9deg); }
+.f-yellow { right: 12%; top: 14%; transform: rotate(8deg); }
+.f-blue { left: 16%; bottom: 17%; transform: rotate(-6deg); }
+.f-black { right: 14%; bottom: 16%; transform: rotate(6deg); }
+
+.hero-foot {
+  position: absolute;
+  left: 46px; right: 46px; bottom: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.hero-foot .down { cursor: pointer; }
+.hero-foot .down:hover { color: var(--ink); }
+
+/* Shared page layout */
+.page { padding: 0 46px 80px; max-width: 1280px; margin: 0 auto; }
+.page-head { padding: 56px 0 30px; border-bottom: 1px solid var(--line); }
+.page-kicker { font-size: 11px; color: var(--muted); letter-spacing: .08em; margin: 0 0 10px; }
+.page-title { font-family: var(--serif); font-size: 38px; font-weight: 400; margin: 0; line-height: 1.25; }
+.page-desc { font-size: 13px; color: var(--muted); margin: 12px 0 0; max-width: 620px; }
+
+/* Category tabs */
+.cat-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.cat-tab {
+  font-size: 12px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  background: transparent;
+  transition: all .2s;
+}
+.cat-tab:hover { color: var(--ink); border-color: var(--muted); }
+.cat-tab.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+/* Category page: left work, right quote */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.9fr);
+  gap: 34px;
+  padding-top: 34px;
+  align-items: start;
+}
+.section-label {
+  font-family: var(--serif);
+  font-size: 20px;
+  margin: 0 0 16px;
+  font-weight: 400;
+}
+.work-list { display: flex; flex-direction: column; gap: 14px; }
+.work-card {
+  display: grid;
+  grid-template-columns: 188px minmax(0, 1fr);
+  gap: 16px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px;
+  cursor: pointer;
+  transition: transform .2s, border-color .2s;
+}
+.work-card:hover { transform: translateY(-2px); border-color: #bdb8ad; }
+.work-cover {
+  height: 112px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  color: rgba(255,255,255,.9);
+}
+.work-cover .play {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.7);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+  background: rgba(255,255,255,.12);
+}
+.work-cover .tag {
+  position: absolute; left: 9px; top: 9px;
+  font-size: 10px;
+  background: rgba(0,0,0,.22);
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+.work-info { display: flex; flex-direction: column; justify-content: center; }
+.work-name { font-family: var(--serif); font-size: 18px; margin: 0 0 5px; }
+.work-meta { font-size: 12px; color: var(--muted); margin: 0; }
+.work-note { font-size: 12px; color: var(--muted); margin: 8px 0 0; line-height: 1.6; }
+
+.quote-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  position: sticky;
+  top: 20px;
+}
+.quote-card h3 { font-family: var(--serif); font-size: 19px; font-weight: 400; margin: 0 0 6px; }
+.quote-sub { font-size: 12px; color: var(--muted); margin: 0 0 16px; }
+.quote-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+}
+.quote-row strong { font-weight: 500; white-space: nowrap; }
+.quote-row span:last-child { color: var(--muted); text-align: right; }
+.quote-note {
+  font-size: 11px;
+  color: var(--muted);
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-top: 14px;
+  line-height: 1.7;
+}
+.btn-primary {
+  display: block;
+  width: 100%;
+  text-align: center;
+  background: var(--ink);
+  color: var(--bg);
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  padding: 10px 16px;
+  font-size: 13px;
+  margin-top: 16px;
+  transition: opacity .2s;
+}
+.btn-primary:hover { opacity: .85; }
+.btn-ghost {
+  display: inline-block;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 7px 16px;
+  font-size: 12px;
+  background: var(--white);
+  color: var(--ink);
+  transition: border-color .2s;
+}
+.btn-ghost:hover { border-color: var(--muted); }
+
+/* Pricing overview */
+.grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 22px; }
+.mini-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  cursor: pointer;
+  transition: transform .2s, border-color .2s;
+}
+.mini-card:hover { transform: translateY(-3px); border-color: var(--muted); }
+.mini-card h4 { font-family: var(--serif); font-size: 18px; font-weight: 400; margin: 0 0 6px; }
+.mini-card p { font-size: 12px; color: var(--muted); margin: 0; }
+.mini-card .price { font-size: 12px; margin-top: 12px; color: var(--ink); }
+.rule-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 20px; }
+.rule-box { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+.rule-box h4 { font-family: var(--serif); font-size: 17px; font-weight: 400; margin: 0 0 8px; }
+.rule-box p, .rule-box li { font-size: 12px; color: var(--muted); line-height: 1.8; }
+.rule-box ul { padding-left: 18px; margin: 0; }
+
+/* Home second section */
+.home-section { padding: 64px 46px 80px; max-width: 1280px; margin: 0 auto; border-top: 1px solid var(--line); }
+.home-section .page-title { font-size: 32px; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-top: 22px; }
+.step { border-top: 1px solid var(--ink); padding-top: 12px; }
+.step .num { font-family: var(--serif); font-size: 22px; }
+.step h4 { font-size: 14px; font-weight: 500; margin: 6px 0 4px; }
+.step p { font-size: 12px; color: var(--muted); margin: 0; }
+
+/* Contact form */
+.form-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 0.7fr); gap: 34px; padding-top: 34px; }
+.form-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+.field { margin-bottom: 16px; }
+.field label { display: block; font-size: 12px; margin-bottom: 6px; }
+.field input, .field select, .field textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 12px;
+  background: var(--bg);
+  color: var(--ink);
+  outline: none;
+}
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--muted); background: var(--white); }
+.field textarea { min-height: 96px; resize: vertical; }
+.form-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.contact-side h3 { font-family: var(--serif); font-size: 20px; font-weight: 400; margin: 0 0 12px; }
+.contact-side p { font-size: 13px; color: var(--muted); line-height: 1.9; }
+.copy-row {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--white); border: 1px solid var(--line); border-radius: 8px;
+  padding: 9px 12px; margin: 10px 0; font-size: 13px;
+}
+.copy-row button { border: none; background: transparent; font-size: 12px; color: var(--muted); }
+.copy-row button:hover { color: var(--ink); }
+#form-msg { font-size: 12px; margin-top: 12px; color: var(--green-dark); min-height: 20px; }
+
+/* Footer */
+.footer {
+  border-top: 1px solid var(--line);
+  padding: 22px 46px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: var(--muted);
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Modal */
+.modal-mask {
+  position: fixed; inset: 0;
+  background: rgba(32,31,28,.62);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+}
+.modal-mask.show { display: flex; }
+.modal {
+  background: var(--bg);
+  border-radius: 14px;
+  max-width: 520px;
+  width: 100%;
+  padding: 24px;
+  position: relative;
+}
+.modal-close {
+  position: absolute; right: 16px; top: 12px;
+  border: none; background: transparent; font-size: 20px; color: var(--muted);
+}
+.modal h3 { font-family: var(--serif); font-size: 22px; font-weight: 400; margin: 0 0 8px; }
+.modal .placeholder {
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: rgba(255,255,255,.92);
+  margin: 14px 0;
+  text-align: center;
+}
+.modal .placeholder small { font-size: 11px; opacity: .8; margin-top: 8px; }
+.modal p { font-size: 12px; color: var(--muted); margin: 6px 0; }
+
+@media (max-width: 980px) {
+  .hero { min-height: auto; padding-bottom: 40px; }
+  .hero-ring { display: none; }
+  .hero-center { position: relative; left: auto; top: auto; transform: none; width: auto; max-width: none; margin: 0 auto; padding: 46px 20px 10px; }
+  .hero-title { font-size: 40px; }
+  .folder-row-mobile { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 24px 24px 0; }
+  .folder { position: relative !important; left: auto !important; right: auto !important; top: auto !important; bottom: auto !important; transform: rotate(-2deg) !important; width: 100%; height: 122px; }
+  .folder:nth-child(even) { transform: rotate(2deg) !important; }
+  .hero-foot { position: relative; left: auto; right: auto; bottom: auto; margin: 28px 24px 0; }
+  .split, .form-wrap { grid-template-columns: 1fr; }
+  .quote-card { position: static; }
+  .topbar { padding: 14px 20px; flex-wrap: wrap; gap: 10px; }
+  .topbar-center { display: none; }
+  .page, .home-section { padding-left: 20px; padding-right: 20px; }
+  .footer { padding: 20px; }
+}
+@media (max-width: 600px) {
+  .work-card { grid-template-columns: 120px minmax(0,1fr); }
+  .work-cover { height: 92px; }
+  .form-two { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<div class="modal-mask" id="modal-mask" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()" aria-label="关闭">×</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+const CATEGORIES = [
+  {
+    slug: "brand", name: "企业文旅宣传", en: "Brand & Place",
+    desc: "城市、景区、民宿与企业的形象表达：从镜头节奏到调色包装，让地方气质和品牌质感都被看见。",
+    works: [
+      { title: "文旅宣传 01", duration: "01:20", tag: "文旅", note: "城市 / 景区氛围短片，风光与人文叙事", cover: "linear-gradient(135deg,#8fa58b,#c7d3b6)" },
+      { title: "企业宣传", duration: "02:05", tag: "企业", note: "品牌形象与业务展示，节奏稳健", cover: "linear-gradient(135deg,#4f5d6b,#9aa9b6)" },
+      { title: "校园宣传 01", duration: "01:40", tag: "校园", note: "校园环境、教学氛围与青春群像", cover: "linear-gradient(135deg,#b79a72,#e3d0ad)" }
+    ],
+    quotes: [
+      ["文旅短视频 15–60 秒", "¥200–350 / ¥400–700 / ¥800–1200"],
+      ["文旅形象片 1–3 分钟", "¥1000–1800 / ¥2000–3500 / ¥4000–7000"],
+      ["企业短片 30–60 秒", "¥400–800 / ¥800–1500 / ¥1500–2500"],
+      ["企业宣传 1–2 分钟", "¥1500–2800 / ¥2800–4500 / ¥4500–7000"],
+      ["企业宣传 2–3 分钟", "¥2800–5000 / ¥5000–8000 / ¥8000–12000"]
+    ],
+    quoteNote: "价格顺序为基础 / 精剪 / 精品三档；3–5 分钟文旅专题片整包 ¥4500–9000 另议。含调色、字幕、配乐，小改不限次、大改限 2 次，素材自带。"
+  },
+  {
+    slug: "festival", name: "新春视频", en: "Festival Stories",
+    desc: "拜年祝福与过年故事：把年味、人情和有温度的瞬间剪成能转发、能记住的片子里。",
+    works: [
+      { title: "新春祝福 01", duration: "00:35", tag: "祝福", note: "节庆祝福短片，喜庆包装与字幕动效", cover: "linear-gradient(135deg,#b5483c,#e5a46c)" },
+      { title: "过年故事篇 01", duration: "03:10", tag: "故事", note: "情感叙事、氛围调色与音效层次", cover: "linear-gradient(135deg,#8b5a4a,#d6bfa6)" }
+    ],
+    quotes: [
+      ["单人 / 部门祝福 15–30 秒", "¥150–300 / ¥300–500 / ¥500–900"],
+      ["团队拜年片 30–60 秒", "¥400–800 / ¥800–1500 / ¥1500–2800"],
+      ["创意定制拜年片", "¥900–1800 / ¥1800–3500"],
+      ["过年故事 1–3 分钟", "¥600–1200 / ¥1200–2200 / ¥2200–4000"],
+      ["过年故事 3–5 分钟", "¥1500–3000 / ¥3000–5500 / ¥5500–9000"]
+    ],
+    quoteNote: "同模板多人拜年，首条原价、后续每条按 40%–50% 计。春节档期建议提前 10–15 天预约；24 小时加急 +30%。"
+  },
+  {
+    slug: "vlog", name: "Vlog", en: "Vlog",
+    desc: "旅行、日常与生活记录：保留真实感，用节奏和音乐把散素材整理成一条顺畅的片子。",
+    works: [
+      { title: "生活 Vlog", duration: "02:20", tag: "Vlog", note: "旅行 / 日常记录，氛围精剪与卡点", cover: "linear-gradient(135deg,#7d9fb5,#c7d8e2)" }
+    ],
+    quotes: [
+      ["1 分钟以内", "¥120–180 / ¥200–300 / ¥350–500"],
+      ["1–3 分钟", "¥200–300 / ¥350–600 / ¥700–1200"],
+      ["3 分钟以上", "按 ¥180–350 / 分钟或整包议价"]
+    ],
+    quoteNote: "小改不限次，大改限 1 次；超出按订单总价 20%–30% / 次。需自行寻找 B-roll 素材另计。"
+  },
+  {
+    slug: "talk", name: "口播", en: "Talking Head",
+    desc: "观点表达与人物讲解：剪气口、理逻辑、标重点，让内容更利落、更好看。",
+    works: [
+      { title: "口播成片", duration: "01:10", tag: "口播", note: "气口修剪、重点花字、字幕与配乐", cover: "linear-gradient(135deg,#6c6a63,#b6b2a6)" }
+    ],
+    quotes: [
+      ["30 秒以内", "¥50–90 / ¥100–160 / ¥180–280"],
+      ["1 分钟以内（一般）", "¥70–120 / ¥120–180 / ¥200–320"],
+      ["1–3 分钟（一般）", "¥130–220 / ¥220–380 / ¥380–600"],
+      ["复杂口播（找 B-roll / 补画 / 精包装）", "¥150–260 / 分钟或加收 ¥80–200 / 条"]
+    ],
+    quoteNote: "「一般」含剪气口换口误、上字幕标重点词、配 BGM；大改限 1 次，小改不限次。"
+  },
+  {
+    slug: "creative", name: "创意热点视频", en: "Playground",
+    desc: "创意短片、热点跟拍与搞笑花絮：不按常规出牌，让轻盈和有趣成为传播点。",
+    works: [
+      { title: "创意短视频 01", duration: "00:45", tag: "创意", note: "热点创意与节奏包装", cover: "linear-gradient(135deg,#7b8fc4,#c3cde8)" },
+      { title: "搞笑花絮", duration: "01:05", tag: "花絮", note: "幕后花絮、轻松剪辑与趣味字幕", cover: "linear-gradient(135deg,#c9a25e,#ebd6a8)" }
+    ],
+    quotes: [
+      ["创意短视频（基础 / 精剪 / 精品）", "¥200–600 / ¥600–1200 / ¥1200 起"],
+      ["搞笑花絮 / 幕后剪辑", "¥150–400 / 条，系列可打包"],
+      ["直播切片（整条计）", "¥50–80 基础 / ¥100–180 精剪"],
+      ["信息流投流短视频", "¥80–150 仅剪辑 / ¥200–400 含文案分镜"]
+    ],
+    quoteNote: "创意类按脚本复杂度、特效与授权素材另核；投流拒审若因产品资质或平台政策变动，不属于免费修改范围。"
+  }
+];
+
+const CAT_BY_SLUG = Object.fromEntries(CATEGORIES.map(c => [c.slug, c]));
+
+function navHTML() {
+  const h = location.hash || "#/";
+  return `<header class="topbar">
+    <a class="brand" href="#/">Noora Studio<span class="dot">.</span></a>
+    <div class="topbar-center">独立视频剪辑师 · 文旅 / 企业 / 新春 / 生活与创意短片</div>
+    <nav class="topbar-nav">
+      <a href="#/" class="${h === "#/" ? "active" : ""}">首页</a>
+      <a href="#/pricing" class="${h.startsWith("#/pricing") || h.startsWith("#/work/") ? "active" : ""}">作品集报价</a>
+      <a href="#/about" class="${h === "#/about" ? "active" : ""}">关于我</a>
+      <a href="#/contact" class="pill">联系我 ↗</a>
+    </nav>
+  </header>`;
+}
+
+function footerHTML() {
+  return `<footer class="footer">
+    <span>Noora Studio · 独立视频剪辑师　|　文旅宣传 · 企业宣传 · 新春视频 · Vlog · 口播 · 创意热点</span>
+    <span>小改不限次 · 大改限次 · 素材自带 · 需提供参考片</span>
+  </footer>`;
+}
+
+function catTabsHTML(active) {
+  return `<div class="cat-tabs">${CATEGORIES.map(c =>
+    `<button class="cat-tab ${c.slug === active ? "active" : ""}" onclick="location.hash='#/work/${c.slug}'">${c.name}</button>`
+  ).join("")}</div>`;
+}
+
+function homeHTML() {
+  return `${navHTML()}
+  <main class="hero">
+    <div class="hero-ring"></div>
+    <div class="hero-center">
+      <p class="hero-eyebrow"><span class="bullet">●</span>Noora Studio · 独立视频剪辑师</p>
+      <h1 class="hero-title">A little order.<br><span class="italic">A lot of stories.</span></h1>
+      <p class="hero-sub">把零散素材剪成清晰的故事，<br>也给情绪和氛围留足空间。</p>
+      <div class="hero-cats">
+        ${CATEGORIES.map(c => `<a class="cat-chip" href="#/work/${c.slug}">${c.name}</a>`).join("")}
+      </div>
+    </div>
+    <div class="folder-row-mobile">
+      <div class="folder f-green" onclick="location.hash='#/pricing'">
+        <div class="paper p1"></div><div class="paper p2"><span class="paper-mark">Works &amp; Rates</span></div>
+        <div class="tab"></div>
+        <div class="body"><div class="f-label">Selected work<span class="f-cn">作品集与报价</span></div><span class="f-arrow">↗</span></div>
+      </div>
+      <div class="folder f-yellow" onclick="location.hash='#/about'">
+        <div class="paper p1"></div><div class="paper p2"><span class="paper-mark">Hello, I'm Noora</span></div>
+        <div class="tab"></div>
+        <div class="body"><div class="f-label">About me<span class="f-cn">关于我与合作流程</span></div><span class="f-arrow">↗</span></div>
+      </div>
+      <div class="folder f-blue" onclick="location.hash='#/work/creative'">
+        <div class="paper p1"></div><div class="paper p2"><span class="paper-mark">Play</span></div>
+        <div class="tab"></div>
+        <div class="body"><div class="f-label">Playground<span class="f-cn">创意热点 · 花絮</span></div><span class="f-arrow">↗</span></div>
+      </div>
+      <div class="folder f-black" onclick="location.hash='#/contact'">
+        <div class="paper p1"></div><div class="paper p2"><span class="paper-mark">Say hello</span></div>
+        <div class="tab"></div>
+        <div class="body"><div class="f-label">Let's talk<span class="f-cn">聊聊你的片子</span></div><span class="f-arrow">↗</span></div>
+      </div>
+    </div>
+    <div class="hero-foot">
+      <span>一点点秩序，也给故事留点空间。</span>
+      <span class="down" onclick="document.getElementById('home-next').scrollIntoView({behavior:'smooth'})">向下探索 ↓</span>
+    </div>
+  </main>
+  <section class="home-section" id="home-next">
+    <p class="page-kicker">CATEGORIES · 五类作品</p>
+    <h2 class="page-title">从城市形象，到一条有意思的短片</h2>
+    <p class="page-desc">每个类别单独成页：左边看作品，右边直接对照报价与档位，看完即可发起询价。</p>
+    <div class="grid-5">
+      ${CATEGORIES.map(c => `<div class="mini-card" onclick="location.hash='#/work/${c.slug}'">
+        <h4>${c.name}</h4><p>${c.desc}</p><div class="price">查看 ${c.works.length} 条作品与报价 ↗</div>
+      </div>`).join("")}
+    </div>
+    <p class="page-kicker" style="margin-top:56px">HOW WE WORK · 合作流程</p>
+    <h2 class="page-title">五步把片子交到你手上</h2>
+    <div class="steps">
+      <div class="step"><div class="num">01</div><h4>确认需求</h4><p>类型、时长、交期、参考片，先对齐再报价</p></div>
+      <div class="step"><div class="num">02</div><h4>定金排期</h4><p>200 元以上收 50% 定金锁定档期</p></div>
+      <div class="step"><div class="num">03</div><h4>初稿制作</h4><p>按确认档位完成剪辑、调色与包装</p></div>
+      <div class="step"><div class="num">04</div><h4>修改定稿</h4><p>小改不限次，大改按约定次数</p></div>
+      <div class="step"><div class="num">05</div><h4>尾款交付</h4><p>结清尾款交付 1080P 高清无水印成片</p></div>
+    </div>
+    <div style="margin-top:36px"><a class="btn-ghost" href="#/pricing">查看完整报价与规则 ↗</a> <a class="btn-ghost" href="#/contact" style="margin-left:8px">发起询价 ↗</a></div>
+  </section>
+  ${footerHTML()}`;
+}
+
+function workPageHTML(slug) {
+  const c = CAT_BY_SLUG[slug] || CATEGORIES[0];
+  return `${navHTML()}
+  <main class="page">
+    <div class="page-head">
+      <p class="page-kicker">SELECTED WORK · ${c.en}</p>
+      <h1 class="page-title">${c.name}</h1>
+      <p class="page-desc">${c.desc}</p>
+    </div>
+    ${catTabsHTML(c.slug)}
+    <div class="split">
+      <section>
+        <h2 class="section-label">作品展示</h2>
+        <div class="work-list">
+          ${c.works.map((w, i) => `<div class="work-card" onclick="openWork('${c.slug}',${i})">
+            <div class="work-cover" style="background:${w.cover}">
+              <span class="tag">${w.tag}</span><span class="play">▶</span>
+            </div>
+            <div class="work-info">
+              <h3 class="work-name">${w.title}</h3>
+              <p class="work-meta">时长 ${w.duration}　·　点击播放</p>
+              <p class="work-note">${w.note}</p>
+            </div>
+          </div>`).join("")}
+        </div>
+      </section>
+      <aside class="quote-card">
+        <h3>本类报价参考</h3>
+        <p class="quote-sub">顺序为：基础剪辑 / 精剪包装 / 精品定制</p>
+        ${c.quotes.map(q => `<div class="quote-row"><strong>${q[0]}</strong><span>${q[1]}</span></div>`).join("")}
+        <div class="quote-note">${c.quoteNote}</div>
+        <a class="btn-primary" href="#/contact?cat=${c.slug}">询这一类报价 ↗</a>
+      </aside>
+    </div>
+  </main>
+  ${footerHTML()}`;
+}
+
+function pricingHTML() {
+  return `${navHTML()}
+  <main class="page">
+    <div class="page-head">
+      <p class="page-kicker">WORKS &amp; RATES · 作品集报价</p>
+      <h1 class="page-title">先选类别，再看报价</h1>
+      <p class="page-desc">以下为个人接单参考价，具体按成片时长、素材体量、参考片难度与交付周期核定。完整条款见《视频剪辑接单定价手册》。</p>
+    </div>
+    ${catTabsHTML("")}
+    <div class="grid-5">
+      ${CATEGORIES.map(c => `<div class="mini-card" onclick="location.hash='#/work/${c.slug}'">
+        <h4>${c.name}</h4><p>${c.works.length} 条作品 · ${c.works.map(w => w.title).join(" / ")}</p>
+        <div class="price">${c.quotes[0][1].split(" / ").slice(0,2).join(" / ")} 起 ↗</div>
+      </div>`).join("")}
+    </div>
+    <div class="rule-grid">
+      <div class="rule-box"><h4>修改规则</h4><ul>
+        <li>小改不限次数：字幕错别字、字体与位置微调、BGM 替换、音量画幅微调、小幅删减</li>
+        <li>大改限制次数：口播 / Vlog 含 1 次，文旅 / 企业 / 故事类含 2 次；超出按总价 20%–30% / 次</li>
+        <li>定稿后再改视为新订单；意见由同一决策人文字汇总一次性提交</li>
+      </ul></div>
+      <div class="rule-box"><h4>素材与参考片</h4><ul>
+        <li>全部拍摄素材、文案、LOGO 由客户提供并按场景打包</li>
+        <li>下单前须提供 1–2 条示范样例，明确风格、节奏与字幕样式</li>
+        <li>原始素材超 2 小时或 50GB，粗筛整理另计 150–300 元 / 小时素材</li>
+      </ul></div>
+      <div class="rule-box"><h4>付款与交付</h4><ul>
+        <li>200 元以上收 50% 定金后开工；初稿确认后结清尾款交高清成片</li>
+        <li>默认 1080P MP4，不含工程源文件（需要加收 20%）</li>
+        <li>短视频 1–3 天，宣传片 3–7 天；24 小时加急 +30%，4–8 小时 +50%</li>
+      </ul></div>
+      <div class="rule-box"><h4>版权与授权</h4><ul>
+        <li>默认仅限自有账号非投流使用；商用投放须确认音乐、字体、肖像授权</li>
+        <li>代找商用素材实报实销；剪辑方不承担素材版权与内容合规责任</li>
+        <li>信息流拒审因资质或平台政策所致，不属于免费修改范围</li>
+      </ul></div>
+    </div>
+    <div style="margin-top:32px"><a class="btn-ghost" href="#/contact">带着项目来询价 ↗</a></div>
+  </main>
+  ${footerHTML()}`;
+}
+
+function aboutHTML() {
+  return `${navHTML()}
+  <main class="page">
+    <div class="page-head">
+      <p class="page-kicker">ABOUT ME · 关于我</p>
+      <h1 class="page-title">独立视频剪辑师 · Noora Studio</h1>
+      <p class="page-desc">专注文旅宣传、企业宣传、节庆祝福与生活创意短片。相信好的剪辑不只是把画面接起来，而是让节奏、情绪与信息各归其位。</p>
+    </div>
+    <div class="rule-grid">
+      <div class="rule-box"><h4>擅长方向</h4><p>文旅与城市形象、企业品牌与活动短片、新春祝福与过年故事、Vlog、口播、创意热点与花絮。擅长氛围调色、节奏卡点与字幕包装。</p></div>
+      <div class="rule-box"><h4>工作方式</h4><p>报价前先确认片子类型、成片时长、交付时间与参考样片；一切规格、价格、周期与修改次数以文字确认后开工。</p></div>
+      <div class="rule-box"><h4>交付承诺</h4><p>按约定档位与周期交付，交付后 7 日内黑屏、卡顿、音画不同步等技术问题免费修复；小改不限次，大改按约定次数。</p></div>
+      <div class="rule-box"><h4>档期提示</h4><p>春节、文旅节庆等高峰期建议提前 10–15 天预约；定金到账即锁定排期，素材迟交则排期顺延。</p></div>
+    </div>
+    <p class="page-kicker" style="margin-top:48px">PROCESS · 合作流程</p>
+    <div class="steps">
+      <div class="step"><div class="num">01</div><h4>咨询与看片</h4><p>发项目类型、素材与参考片</p></div>
+      <div class="step"><div class="num">02</div><h4>文字确认报价</h4><p>确认档位、周期与修改次数</p></div>
+      <div class="step"><div class="num">03</div><h4>定金排期</h4><p>50% 定金后进入制作</p></div>
+      <div class="step"><div class="num">04</div><h4>初稿与修改</h4><p>意见汇总后一次性提交</p></div>
+      <div class="step"><div class="num">05</div><h4>尾款交付</h4><p>交 1080P 高清无水印成片</p></div>
+    </div>
+    <div style="margin-top:36px"><a class="btn-ghost" href="#/contact">联系我聊聊 ↗</a></div>
+  </main>
+  ${footerHTML()}`;
+}
+
+function contactHTML(prefill) {
+  return `${navHTML()}
+  <main class="page">
+    <div class="page-head">
+      <p class="page-kicker">LET'S TALK · 联系我</p>
+      <h1 class="page-title">聊聊你的片子</h1>
+      <p class="page-desc">填好下面几项，回复会更快更准。也可以直接微信联系，说明项目类型、成片时长与期望交期。</p>
+    </div>
+    <div class="form-wrap">
+      <div class="form-card">
+        <form id="inquiry-form" onsubmit="submitInquiry(event)">
+          <div class="form-two">
+            <div class="field"><label>项目类别</label><select id="f-cat">
+              ${CATEGORIES.map(c => `<option value="${c.slug}" ${c.slug === prefill ? "selected" : ""}>${c.name}</option>`).join("")}
+            </select></div>
+            <div class="field"><label>期望成片时长</label><input id="f-duration" placeholder="如 60 秒 / 2 分钟"></div>
+          </div>
+          <div class="form-two">
+            <div class="field"><label>原始素材情况</label><input id="f-material" placeholder="如 30 分钟素材，已整理"></div>
+            <div class="field"><label>期望交付日期</label><input id="f-date" placeholder="如 2027 年 1 月 20 日"></div>
+          </div>
+          <div class="field"><label>参考样片链接（1–2 条）</label><input id="f-ref" placeholder="小红书 / B站 / 网盘链接"></div>
+          <div class="field"><label>补充说明（用途、发布平台、预算范围等）</label><textarea id="f-note" placeholder="简单说说你想要的感觉和用途"></textarea></div>
+          <div class="field"><label>你的称呼与联系方式</label><input id="f-contact" placeholder="微信 / 手机号 / 邮箱"></div>
+          <button class="btn-primary" type="submit">生成询价信息并复制 ↗</button>
+          <div id="form-msg"></div>
+        </form>
+      </div>
+      <aside class="contact-side">
+        <h3>直接联系</h3>
+        <p>以下联系方式为占位，替换为你自己的即可。通常 24 小时内回复，节庆高峰期建议提前预约。</p>
+        <div class="copy-row"><span>微信：【待填】</span><button onclick="copyText('【待填：微信号】', this)">复制</button></div>
+        <div class="copy-row"><span>邮箱：【待填】</span><button onclick="copyText('【待填：邮箱】', this)">复制</button></div>
+        <div class="copy-row"><span>小红书：【待填】</span><button onclick="copyText('【待填：小红书主页】', this)">复制</button></div>
+        <div class="quote-note">下单前请准备：拍摄素材、文案、1–2 条示范样例。报价前会先确认类型、时长、交期与参考片四项。</div>
+      </aside>
+    </div>
+  </main>
+  ${footerHTML()}`;
+}
+
+function openWork(slug, idx) {
+  const c = CAT_BY_SLUG[slug], w = c.works[idx];
+  document.getElementById("modal-body").innerHTML = `
+    <h3>${w.title}</h3>
+    <p>${c.name} · 时长 ${w.duration} · ${w.note}</p>
+    <div class="placeholder" style="background:${w.cover}">
+      <span style="font-family:var(--serif);font-size:20px">作品视频位</span>
+      <small>第一版占位 · 后续替换为真实视频或封面图</small>
+    </div>
+    <p>替换方式：在 index.html 中 CATEGORIES 对应作品的 cover 改为封面图路径，并加上 video 字段填入视频链接即可。</p>
+    <a class="btn-ghost" href="#/contact?cat=${c.slug}" onclick="closeModal()">询这一类报价 ↗</a>`;
+  document.getElementById("modal-mask").classList.add("show");
+}
+function closeModal() { document.getElementById("modal-mask").classList.remove("show"); }
+function copyText(t, btn) {
+  if (navigator.clipboard) navigator.clipboard.writeText(t).catch(()=>{});
+  const old = btn.textContent; btn.textContent = "已复制";
+  setTimeout(()=>btn.textContent = old, 1500);
+}
+function submitInquiry(e) {
+  e.preventDefault();
+  const cat = CAT_BY_SLUG[document.getElementById("f-cat").value].name;
+  const txt = `【Noora Studio 询价】\n类别：${cat}\n成片时长：${document.getElementById("f-duration").value || "待定"}\n素材情况：${document.getElementById("f-material").value || "待定"}\n期望交期：${document.getElementById("f-date").value || "待定"}\n参考片：${document.getElementById("f-ref").value || "暂无"}\n补充说明：${document.getElementById("f-note").value || "无"}\n联系方式：${document.getElementById("f-contact").value || "待填"}`;
+  if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(()=>{});
+  document.getElementById("form-msg").textContent = "询价信息已生成并复制，可直接粘贴发送给剪辑师。";
+}
+
+function render() {
+  const raw = (location.hash || "#/").slice(1);
+  const [path, query] = raw.split("?");
+  const prefill = query ? new URLSearchParams(query).get("cat") : null;
+  let html;
+  if (path === "/pricing") html = pricingHTML();
+  else if (path === "/about") html = aboutHTML();
+  else if (path === "/contact") html = contactHTML(prefill);
+  else if (path.startsWith("/work/")) html = workPageHTML(path.replace("/work/", ""));
+  else html = homeHTML();
+  document.getElementById("app").innerHTML = html;
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", render);
+render();
+</script>
+</body>
+</html>
