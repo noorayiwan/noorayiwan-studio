@@ -500,6 +500,53 @@ button { cursor: pointer; }
 .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .video-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
 
+/* 9:16 talking-head cover deck */
+.deck-wrap { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 8px 0 12px; }
+.deck { position: relative; width: 288px; height: 512px; margin: 8px auto; }
+.deck-card {
+  position: absolute; inset: 0; border-radius: 18px; overflow: hidden; cursor: pointer;
+  border: 1px solid rgba(255,255,255,.55);
+  box-shadow: 0 18px 42px rgba(32,31,28,.16), 0 2px 6px rgba(32,31,28,.07);
+  transition: transform .5s cubic-bezier(.22,.8,.3,1), opacity .4s ease, box-shadow .3s ease;
+}
+.deck-card:hover { box-shadow: 0 24px 52px rgba(32,31,28,.22); }
+.deck-card[data-pos="0"] { transform: translate(0,0) rotate(0deg) scale(1); z-index: 3; opacity: 1; }
+.deck-card[data-pos="1"] { transform: translate(58px,14px) rotate(7deg) scale(.93); z-index: 2; opacity: .94; }
+.deck-card[data-pos="-1"] { transform: translate(-58px,14px) rotate(-7deg) scale(.93); z-index: 2; opacity: .94; }
+.deck-card[data-pos="2"] { transform: translate(0,26px) rotate(0deg) scale(.86); z-index: 1; opacity: .82; }
+.deck-tabs { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.deck-tab {
+  font-size: 12px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--white); color: var(--muted); transition: all .2s;
+}
+.deck-tab:hover { border-color: var(--muted); color: var(--ink); }
+.deck-tab.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.deck-caption { font-size: 12px; color: var(--muted); text-align: center; max-width: 380px; line-height: 1.8; }
+.talk-tip {
+  background: #fff8e9; border: 1px solid #ead9b4; border-radius: var(--radius);
+  padding: 14px 18px; font-size: 12px; color: #6b5b3e; line-height: 1.8; margin-top: 4px;
+}
+.talk-tip strong { color: #4a3c25; font-weight: 600; }
+.dc { width: 100%; height: 100%; padding: 22px 22px 20px; display: flex; flex-direction: column; position: relative; }
+.dc-top { display: flex; justify-content: space-between; align-items: center; font-size: 9px; letter-spacing: .12em; opacity: .72; }
+.dc-body { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.dc-foot { display: flex; justify-content: space-between; align-items: center; font-size: 10px; padding-top: 12px; border-top: 1px solid currentColor; opacity: .55; }
+.dc-warm { background: linear-gradient(165deg, #efe7d8, #d9cbb4 62%, #c4b294); color: #3a3429; }
+.dc-warm .dc-figure { width: 116px; height: 116px; border-radius: 50%; margin: 0 auto 18px; background: radial-gradient(circle at 40% 32%, #f7f1e6, #b9a587); box-shadow: 0 0 0 10px rgba(255,255,255,.24); }
+.dc-warm .dc-title { font-family: var(--serif); font-size: 30px; line-height: 1.32; text-align: center; letter-spacing: -.01em; }
+.dc-warm .dc-title em { font-style: italic; color: #8a6d43; }
+.dc-dark { background: linear-gradient(160deg, #2e2e2b, #1d1d1b 70%, #141412); color: #f0ece2; }
+.dc-dark .dc-quote { font-family: var(--serif); font-size: 66px; line-height: .7; color: #d8b06a; margin: 6px 0 14px; }
+.dc-dark .dc-title { font-family: var(--serif); font-size: 28px; line-height: 1.45; }
+.dc-dark .dc-accent { width: 34px; height: 2px; background: #d8b06a; margin: 18px 0; }
+.dc-dark .dc-sub { font-size: 11px; opacity: .62; letter-spacing: .04em; }
+.dc-sage { background: linear-gradient(165deg, #e3e9de, #c8d4c4 60%, #aebfa9); color: #2c352b; }
+.dc-sage .dc-kicker { font-size: 10px; letter-spacing: .1em; opacity: .7; margin-bottom: 14px; }
+.dc-sage .dc-line { font-family: var(--serif); font-size: 25px; line-height: 1.45; margin: 6px 0; }
+.dc-sage .dc-hl { display: inline; background: linear-gradient(transparent 58%, #e6c47a 58%); }
+.dc-sage .dc-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 20px; }
+.dc-sage .dc-chip { font-size: 9px; border: 1px solid rgba(44,53,43,.3); border-radius: 999px; padding: 3px 9px; }
+
 @media (max-width: 980px) {
   .hero { min-height: auto; padding-bottom: 40px; }
   .hero-ring { display: none; }
@@ -520,6 +567,11 @@ button { cursor: pointer; }
   .work-card { grid-template-columns: 120px minmax(0,1fr); }
   .work-cover { height: 92px; }
   .form-two { grid-template-columns: 1fr; }
+  .deck { width: 234px; height: 416px; }
+  .deck-card[data-pos="1"] { transform: translate(38px,12px) rotate(7deg) scale(.93); }
+  .deck-card[data-pos="-1"] { transform: translate(-38px,12px) rotate(-7deg) scale(.93); }
+  .dc { padding: 16px 16px 14px; }
+  .dc-warm .dc-title, .dc-dark .dc-title, .dc-sage .dc-line { font-size: 21px; }
 }
 </style>
 </head>
@@ -539,9 +591,8 @@ const CATEGORIES = [
     slug: "brand", name: "企业文旅宣传", en: "Brand & Place",
     desc: "城市、景区、民宿与企业的形象表达：从镜头节奏到调色包装，让地方气质和品牌质感都被看见。",
     works: [
-      { title: "北京中轴线 · 宣传短片", duration: "02:53", tag: "文旅", note: "穿越夏日中轴线，城市形象与人文叙事", cover: "linear-gradient(135deg,#8fa58b,#c7d3b6)", coverImg: "https://i1.hdslb.com/bfs/archive/5b8940b58dc936872b90fc1f205eced12b4f4363.jpg", video: { type: "bilibili", bvid: "BV1eN4y1s7DF", aid: "880294389", cid: "1382756603", url: "https://www.bilibili.com/video/BV1eN4y1s7DF/" } },
-      { title: "企业宣传", duration: "02:05", tag: "企业", note: "品牌形象与业务展示，节奏稳健", cover: "linear-gradient(135deg,#4f5d6b,#9aa9b6)" },
-      { title: "校园宣传 01", duration: "01:40", tag: "校园", note: "校园环境、教学氛围与青春群像", cover: "linear-gradient(135deg,#b79a72,#e3d0ad)" }
+      { title: "北京中轴线 · 宣传短片", duration: "02:53", tag: "文旅", note: "穿越夏日中轴线，城市形象与人文叙事", cover: "linear-gradient(135deg,#8fa58b,#c7d3b6)", coverImg: "https://i1.hdslb.com/bfs/archive/5b8940b58dc936872b90fc1f205eced12b4f4363.jpg@672w_378h_1c.jpg", video: { type: "bilibili", bvid: "BV1eN4y1s7DF", aid: "880294389", cid: "1382756603", url: "https://www.bilibili.com/video/BV1eN4y1s7DF/" } },
+      { title: "校园 · 企业宣传", duration: "02:05", tag: "校园 / 企业", note: "校园赛事与企业活动宣传合辑", cover: "linear-gradient(135deg,#4f5d6b,#9aa9b6)", coverImg: "https://i2.hdslb.com/bfs/archive/5d1962c699c0a38104a26e1df38acc84a13b8ef7.jpg@672w_378h_1c.jpg", video: { type: "bilibili", bvid: "BV1Fo26zJEPE", aid: "117872575646425", cid: "44902973553", url: "https://www.bilibili.com/video/BV1Fo26zJEPE/" } }
     ],
     quotes: [
       ["文旅短视频 15–60 秒", "¥200–350 / ¥400–700 / ¥800–1200"],
@@ -556,8 +607,8 @@ const CATEGORIES = [
     slug: "festival", name: "新春视频", en: "Festival Stories",
     desc: "拜年祝福与过年故事：把年味、人情和有温度的瞬间剪成能转发、能记住的片子里。",
     works: [
-      { title: "新春祝福 01", duration: "00:35", tag: "祝福", note: "节庆祝福短片，喜庆包装与字幕动效", cover: "linear-gradient(135deg,#b5483c,#e5a46c)" },
-      { title: "过年故事篇 01", duration: "03:10", tag: "故事", note: "情感叙事、氛围调色与音效层次", cover: "linear-gradient(135deg,#8b5a4a,#d6bfa6)" }
+      { title: "新春祝福｜企业祝福", duration: "02:36", tag: "祝福", note: "企业新春祝福企划 · 节庆包装与字幕动效", cover: "linear-gradient(135deg,#b5483c,#e5a46c)", coverImg: "https://i1.hdslb.com/bfs/archive/3699939b1e404263a39296590bdd8570cb0524db.jpg@672w_378h_1c.jpg", video: { type: "bilibili", bvid: "BV1pu26zHEdj", aid: "117873095737607", cid: "44906253210", url: "https://www.bilibili.com/video/BV1pu26zHEdj/" } },
+      { title: "岁岁年年，皆是年味", duration: "02:00", tag: "故事", note: "美食纪录 · 新春年味与情感叙事", cover: "linear-gradient(135deg,#8b5a4a,#d6bfa6)", coverImg: "https://i1.hdslb.com/bfs/archive/29c745953f68e4071dabaa5714cddf53a60c2f88.jpg@672w_378h_1c.jpg", video: { type: "bilibili", bvid: "BV1Zc2rz1EVf", aid: "117872592422624", cid: "44903042084", url: "https://www.bilibili.com/video/BV1Zc2rz1EVf/" } }
     ],
     quotes: [
       ["单人 / 部门祝福 15–30 秒", "¥150–300 / ¥300–500 / ¥500–900"],
@@ -572,7 +623,8 @@ const CATEGORIES = [
     slug: "vlog", name: "Vlog", en: "Vlog",
     desc: "旅行、日常与生活记录：保留真实感，用节奏和音乐把散素材整理成一条顺畅的片子。",
     works: [
-      { title: "生活 Vlog", duration: "02:20", tag: "Vlog", note: "旅行 / 日常记录，氛围精剪与卡点", cover: "linear-gradient(135deg,#7d9fb5,#c7d8e2)" }
+      { title: "天南海北在大理相遇｜云南 Vlog", duration: "02:07", tag: "Vlog", note: "旅行记录 · 氛围精剪与节奏卡点", cover: "linear-gradient(135deg,#7d9fb5,#c7d8e2)", coverImg: "https://i2.hdslb.com/bfs/archive/3658d5c7f324ee45db7aa99b482f879b2b0e462a.jpg@672w_378h_1c.jpg", video: { type: "bilibili", bvid: "BV1mc26zoEK1", aid: "117873179689875", cid: "44906384831", url: "https://www.bilibili.com/video/BV1mc26zoEK1/" } },
+      { title: "爆笑综艺不够看那就自己拍", duration: "17:05", tag: "超长 Vlog", note: "长篇生活记录 · 综艺感叙事与趣味包装", cover: "linear-gradient(135deg,#7d9fb5,#c7d8e2)", coverImg: "https://i2.hdslb.com/bfs/archive/990d08db4f4ab36e1ab0ee79f3e3e870718caa82.jpg@672w_378h_1c.jpg", video: { type: "bilibili", bvid: "BV1Ya411o7jB", aid: "259340310", cid: "797324463", url: "https://www.bilibili.com/video/BV1Ya411o7jB/" } }
     ],
     quotes: [
       ["1 分钟以内", "¥120–180 / ¥200–300 / ¥350–500"],
@@ -585,7 +637,7 @@ const CATEGORIES = [
     slug: "talk", name: "口播", en: "Talking Head",
     desc: "观点表达与人物讲解：剪气口、理逻辑、标重点，让内容更利落、更好看。",
     works: [
-      { title: "口播成片", duration: "01:10", tag: "口播", note: "气口修剪、重点花字、字幕与配乐", cover: "linear-gradient(135deg,#6c6a63,#b6b2a6)" }
+      { title: "口播成片 · 风格示意", duration: "9:16 竖屏", tag: "口播", note: "气口修剪、重点花字、字幕与配乐（封面风格示意，点击左右卡片切换）", cover: "linear-gradient(135deg,#6c6a63,#b6b2a6)" }
     ],
     quotes: [
       ["30 秒以内", "¥50–90 / ¥100–160 / ¥180–280"],
@@ -593,14 +645,15 @@ const CATEGORIES = [
       ["1–3 分钟（一般）", "¥130–220 / ¥220–380 / ¥380–600"],
       ["复杂口播（找 B-roll / 补画 / 精包装）", "¥150–260 / 分钟或加收 ¥80–200 / 条"]
     ],
-    quoteNote: "「一般」含剪气口换口误、上字幕标重点词、配 BGM；大改限 1 次，小改不限次。"
+    quoteNote: "「一般」含剪气口换口误、上字幕标重点词、配 BGM；大改限 1 次，小改不限次。成片因版权暂不公开，可自带示例风格视频，按同款节奏与包装剪辑。"
   },
   {
     slug: "creative", name: "创意热点视频", en: "Playground",
     desc: "创意短片、热点跟拍与搞笑花絮：不按常规出牌，让轻盈和有趣成为传播点。",
     works: [
-      { title: "创意短视频 01", duration: "00:45", tag: "创意", note: "热点创意与节奏包装", cover: "linear-gradient(135deg,#7b8fc4,#c3cde8)" },
-      { title: "搞笑花絮", duration: "01:05", tag: "花絮", note: "幕后花絮、轻松剪辑与趣味字幕", cover: "linear-gradient(135deg,#c9a25e,#ebd6a8)" }
+      { title: "ins爆款创意视频 01", duration: "00:13", tag: "创意", note: "what's in spain｜ins 爆火创意视频", cover: "linear-gradient(135deg,#7b8fc4,#c3cde8)", coverImg: "https://i2.hdslb.com/bfs/archive/740a43186f5275f3fdbc32b456002ffd43fc76a9.jpg@672w_378h_1c.jpg", video: { type: "bilibili", bvid: "BV1CR2gzuEXc", aid: "117870159858036", cid: "44895309469", url: "https://www.bilibili.com/video/BV1CR2gzuEXc/" } },
+      { title: "ins爆款创意视频 02", duration: "00:15", tag: "创意", note: "小小的我｜ins 爆火创意视频", cover: "linear-gradient(135deg,#7b8fc4,#c3cde8)", coverImg: "https://i0.hdslb.com/bfs/archive/7cf558d3bc132130ea4b5511db6828718252742c.jpg@672w_378h_1c.jpg", video: { type: "bilibili", bvid: "BV1wQ26zXEmR", aid: "117872625975674", cid: "44903171297", url: "https://www.bilibili.com/video/BV1wQ26zXEmR/" } },
+      { title: "创意转场视频", duration: "00:21", tag: "转场", note: "这辈子总要去次新疆吧！新疆转场视频", cover: "linear-gradient(135deg,#c9a25e,#ebd6a8)", coverImg: "https://i0.hdslb.com/bfs/archive/86e1e909df0bc927273495666f125712c37124af.jpg@672w_378h_1c.jpg", video: { type: "bilibili", bvid: "BV14F26ztEeG", aid: "117872995076573", cid: "44905073997", url: "https://www.bilibili.com/video/BV14F26ztEeG/" } }
     ],
     quotes: [
       ["创意短视频（基础 / 精剪 / 精品）", "¥200–600 / ¥600–1200 / ¥1200 起"],
@@ -703,6 +756,67 @@ function homeHTML() {
   ${footerHTML()}`;
 }
 
+const DECK_NAMES = ["暖调标题风", "访谈金句风", "花字重点风"];
+const DECK_CAPTIONS = [
+  "封面大字 + 柔和暖色调，适合观点输出、知识分享类口播，9:16 竖屏直发小红书 / 抖音。",
+  "深色底 + 金句排版，适合访谈、观点金句与情绪表达，留白与停顿更有力量。",
+  "重点花字 + 信息分层，适合教程、清单与干货讲解，把关键信息一眼标出来。"
+];
+function setDeckCard(active) {
+  document.querySelectorAll(".deck-card").forEach((el, i) => {
+    const rel = (i - active + 3) % 3;
+    el.setAttribute("data-pos", rel === 0 ? "0" : rel === 1 ? "1" : "-1");
+  });
+  document.querySelectorAll(".deck-tab").forEach((el, i) => el.classList.toggle("active", i === active));
+  const cap = document.getElementById("deck-caption");
+  if (cap) cap.textContent = DECK_CAPTIONS[active];
+}
+function talkDeckHTML() {
+  return `<h2 class="section-label">口播封面 · 9:16 竖屏风格示意</h2>
+  <div class="deck-wrap">
+    <div class="deck">
+      <div class="deck-card" data-pos="0" onclick="setDeckCard(0)" aria-label="暖调标题风">
+        <div class="dc dc-warm">
+          <div class="dc-top"><span>NOORA STUDIO</span><span>9:16</span></div>
+          <div class="dc-body">
+            <div class="dc-figure"></div>
+            <div class="dc-title">把复杂的事<br><em>讲清楚</em></div>
+          </div>
+          <div class="dc-foot"><span>口播 · 暖调标题风</span><span>小红书 / 抖音</span></div>
+        </div>
+      </div>
+      <div class="deck-card" data-pos="1" onclick="setDeckCard(1)" aria-label="访谈金句风">
+        <div class="dc dc-dark">
+          <div class="dc-top"><span>NOORA STUDIO</span><span>9:16</span></div>
+          <div class="dc-body">
+            <div class="dc-quote">“</div>
+            <div class="dc-title">一句话<br>说透一个观点</div>
+            <div class="dc-accent"></div>
+            <div class="dc-sub">气口修剪 · 重点停顿 · 氛围配乐</div>
+          </div>
+          <div class="dc-foot"><span>口播 · 访谈金句风</span><span>小红书 / 抖音</span></div>
+        </div>
+      </div>
+      <div class="deck-card" data-pos="-1" onclick="setDeckCard(2)" aria-label="花字重点风">
+        <div class="dc dc-sage">
+          <div class="dc-top"><span>NOORA STUDIO</span><span>9:16</span></div>
+          <div class="dc-body">
+            <div class="dc-kicker">KEY POINTS · 重点标注</div>
+            <div class="dc-line">3 个步骤<span class="dc-hl">讲明白</span></div>
+            <div class="dc-line">一个<span class="dc-hl">好记的</span>结论</div>
+            <div class="dc-chips"><span class="dc-chip">重点花字</span><span class="dc-chip">字幕动效</span><span class="dc-chip">节奏卡点</span></div>
+          </div>
+          <div class="dc-foot"><span>口播 · 花字重点风</span><span>小红书 / 抖音</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="deck-tabs">
+      ${DECK_NAMES.map((n, i) => `<button class="deck-tab ${i === 0 ? "active" : ""}" onclick="setDeckCard(${i})">${n}</button>`).join("")}
+    </div>
+    <p class="deck-caption" id="deck-caption">${DECK_CAPTIONS[0]}</p>
+    <div class="talk-tip"><strong>关于成片展示：</strong>口播成片因版权原因暂不公开，以上为 9:16 竖屏封面与包装风格示意。<strong>你可以带上喜欢的示例风格视频给我</strong>，我按同款节奏、字幕与花字风格为你剪辑。</div>
+  </div>`;
+}
 function workPageHTML(slug) {
   const c = CAT_BY_SLUG[slug] || CATEGORIES[0];
   return `${navHTML()}
@@ -715,7 +829,7 @@ function workPageHTML(slug) {
     ${catTabsHTML(c.slug)}
     <div class="split">
       <section>
-        <h2 class="section-label">作品展示</h2>
+        ${c.slug === "talk" ? talkDeckHTML() : `<h2 class="section-label">作品展示</h2>
         <div class="work-list">
           ${c.works.map((w, i) => `<div class="work-card" onclick="openWork('${c.slug}',${i})">
             <div class="work-cover ${w.coverImg ? "cover-img" : ""}" style="background:${w.coverImg ? `url('${w.coverImg}') center/cover no-repeat` : w.cover}">
@@ -727,7 +841,7 @@ function workPageHTML(slug) {
               <p class="work-note">${w.note}</p>
             </div>
           </div>`).join("")}
-        </div>
+        </div>`}
       </section>
       <aside class="quote-card">
         <h3>本类报价参考</h3>
@@ -840,10 +954,9 @@ function contactHTML(prefill) {
       </div>
       <aside class="contact-side">
         <h3>直接联系</h3>
-        <p>以下联系方式为占位，替换为你自己的即可。通常 24 小时内回复，节庆高峰期建议提前预约。</p>
-        <div class="copy-row"><span>微信：【待填】</span><button onclick="copyText('【待填：微信号】', this)">复制</button></div>
-        <div class="copy-row"><span>邮箱：【待填】</span><button onclick="copyText('【待填：邮箱】', this)">复制</button></div>
-        <div class="copy-row"><span>小红书：【待填】</span><button onclick="copyText('【待填：小红书主页】', this)">复制</button></div>
+        <p>通常 24 小时内回复，节庆高峰期建议提前预约。添加微信时请备注项目类型与期望交期。</p>
+        <div class="copy-row"><span>微信：w617955374</span><button onclick="copyText('w617955374', this)">复制</button></div>
+        <div class="copy-row"><span>邮箱：<a href="mailto:617955374@qq.com">617955374@qq.com</a></span><button onclick="copyText('617955374@qq.com', this)">复制</button></div>
         <div class="quote-note">下单前请准备：拍摄素材、文案、1–2 条示范样例。报价前会先确认类型、时长、交期与参考片四项。</div>
       </aside>
     </div>
